@@ -1912,6 +1912,48 @@ img{-webkit-user-drag:none;user-drag:none}
   }, { passive: false });
 })();
 </script>
+<script>
+/* PHONES ONLY: laptops and tablets see a formal notice */
+(function () {
+  var ua = navigator.userAgent;
+  var phone = (/iPhone|iPod/.test(ua) || /Android.*Mobile/.test(ua)) &&
+              Math.min(screen.width, screen.height) < 600;
+  if (phone) return;
+  window.__PWA_OK = false;   // stops your app link from loading
+  document.documentElement.classList.add('not-phone');
+
+  var s = document.createElement('style');
+  s.textContent = [
+    'html.not-phone body > *, html.not-phone #device-error{display:none!important}',
+    'html.not-phone body > #desk-msg{display:flex!important;position:fixed;inset:0;z-index:999999;overflow:auto;padding:24px;background:#f4f7f5;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#334155;text-align:center}',
+    '#desk-msg .card{margin:auto;width:100%;max-width:480px;background:#fff;border:1px solid #e2e8f0;border-top:5px solid #1f6e3f;border-radius:16px;padding:40px 36px;box-shadow:0 12px 40px rgba(15,23,42,.08)}',
+    '#desk-msg .brand{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#1f6e3f}',
+    '#desk-msg h2{margin:14px 0 12px;font-size:24px;color:#0f172a}',
+    '#desk-msg p{margin:0 0 20px;font-size:15px;line-height:1.7}',
+    '#desk-msg ol{text-align:left;margin:0 0 20px;padding:18px 18px 18px 38px;background:#f8faf9;border-radius:12px;font-size:14px;line-height:2}',
+    '#desk-msg small{font-size:12px;color:#64748b}'
+  ].join('');
+  document.head.appendChild(s);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var d = document.createElement('div');
+    d.id = 'desk-msg';
+    d.innerHTML =
+      '<div class="card">' +
+      '<div class="brand">Shwari Finance</div>' +
+      '<h2>Please use your mobile phone</h2>' +
+      '<p>For the protection of payroll and payment information, this portal is available on mobile phones only. It cannot be used on laptops, desktops or tablets.</p>' +
+      '<ol>' +
+      '<li>On your phone, open Chrome (Android) or Safari (iPhone).</li>' +
+      '<li>Go to <b>Shwari Finance Portal</b></li>' +
+      '<li>Install the app and open it from your home screen.</li>' +
+      '</ol>' +
+      '<small>If you need help, please contact the Finance Department.</small>' +
+      '</div>';
+    document.body.appendChild(d);
+  });
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
